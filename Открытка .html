@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>С Днём рождения, Шеф!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1a472a 0%, #0e2a1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Montserrat', system-ui, -apple-system, 'Roboto', sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Конфетти-фон (падающие частицы) */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            width: 8px;
+            height: 8px;
+            background: gold;
+            opacity: 0.7;
+            border-radius: 2px;
+            animation: fall linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Открытка */
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 650px;
+            width: 100%;
+            background: #fffef7;
+            border-radius: 48px 24px 48px 24px;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.3), 0 0 0 12px #f9e0a0, 0 0 0 16px #c9a03d;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(0px);
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        /* Шапочная лента */
+        .ribbon {
+            background: #d43f1f;
+            height: 18px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .ribbon::after {
+            content: "★";
+            position: absolute;
+            right: 20px;
+            top: -8px;
+            font-size: 26px;
+            color: #ffd966;
+            text-shadow: 0 0 2px #b45f1b;
+        }
+
+        .ribbon::before {
+            content: "★";
+            position: absolute;
+            left: 20px;
+            top: -8px;
+            font-size: 26px;
+            color: #ffd966;
+            text-shadow: 0 0 2px #b45f1b;
+        }
+
+        /* Верхняя часть с воздушными шарами */
+        .balloons {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            padding: 20px 20px 0 20px;
+            background: linear-gradient(to bottom, #fdf8e7, #fff5e0);
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .balloon {
+            width: 70px;
+            height: 90px;
+            background: radial-gradient(circle at 30% 30%, #ff9999, #e34234);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+            animation: float 3s infinite ease-in-out;
+            cursor: default;
+        }
+
+        .balloon:nth-child(2) { background: radial-gradient(circle at 30% 30%, #ffcc66, #ffaa33); animation-delay: 0.4s; }
+        .balloon:nth-child(3) { background: radial-gradient(circle at 30% 30%, #88ccff, #3399ff); animation-delay: 0.7s; }
+        .balloon:nth-child(4) { background: radial-gradient(circle at 30% 30%, #99ff99, #44cc44); animation-delay: 0.2s; }
+        .balloon:nth-child(5) { background: radial-gradient(circle at 30% 30%, #ffb3ff, #dd66dd); animation-delay: 0.9s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .balloon::after {
+            content: "▼";
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: #8b5a2b;
+            text-shadow: 0 1px 0 #d4a373;
+        }
+
+        .balloon::before {
+            content: "✧";
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            font-size: 20px;
+            color: rgba(255,255,200,0.9);
+            text-shadow: 0 0 3px gold;
+        }
+
+        /* Торт */
+        .cake-section {
+            text-align: center;
+            padding: 10px 0 5px;
+            background: #fff5e0;
+        }
+
+        .cake {
+            display: inline-block;
+            position: relative;
+            margin: 10px auto;
+        }
+
+        .cake-base {
+            width: 160px;
+            height: 60px;
+            background: #d4a373;
+            border-radius: 12px 12px 20px 20px;
+            box-shadow: 0 8px 0 #a05e2c;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cake-middle {
+            width: 130px;
+            height: 50px;
+            background: #f3c89a;
+            border-radius: 16px 16px 8px 8px;
+            margin: 0 auto;
+            position: relative;
+            top: -25px;
+            box-shadow: 0 5px 0 #cf9f6e;
+        }
+
+        .cake-top {
+            width: 100px;
+            height: 40px;
+            background: #ffd966;
+            border-radius: 20px 20px 12px 12px;
+            margin: 0 auto;
+            position: relative;
+            top: -55px;
+            box-shadow: 0 4px 0 #e0a800;
+        }
+
+        .candle {
+            position: relative;
+            top: -95px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 38px;
+            background: #ffe0b5;
+            border-radius: 4px 4px 2px 2px;
+            box-shadow: 0 0 0 1px #f7c56e;
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 2px;
+            width: 12px;
+            height: 22px;
+            background: radial-gradient(circle, #ffb347, #ff6600);
+            border-radius: 50% 50% 40% 40%;
+            animation: flicker 0.25s infinite alternate;
+            box-shadow: 0 0 8px #ff9900;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) translateY(0); opacity: 0.9; }
+            100% { transform: scale(1.1) translateY(-3px); opacity: 1; background: #ff8800; }
+        }
+
+        /* Поздравление */
+        .greeting {
+            text-align: center;
+            padding: 20px 30px 10px;
+            background: #fff5e0;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #b64926, #d45c2c, #f4a261);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .chef-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #8b3c1c;
+            background: #ffecb3;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 -1px 0 #ffd966, 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #2c3e2f;
+            background: #fef3dd;
+            padding: 20px;
+            border-radius: 40px;
+            margin: 15px 0;
+            box-shadow: inset 0 1px 4px #fff8e7, 0 8px 12px rgba(0,0,0,0.05);
+            font-weight: 500;
+        }
+
+        .message p {
+            margin: 12px 0;
+        }
+
+        .signature {
+            margin-top: 10px;
+            font-style: italic;
+            font-size: 1rem;
+            color: #a5673f;
+            border-top: 2px dashed #f3c89a;
+            padding-top: 15px;
+            display: inline-block;
+        }
+
+        .footer {
+            background: #e8dccc;
+            text-align: center;
+            padding: 16px;
+            font-size: 0.85rem;
+            color: #5a3a22;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .sparkles {
+            font-size: 1.2rem;
+            word-spacing: 8px;
+        }
+
+        /* Адаптив */
+        @media (max-width: 550px) {
+            .balloon {
+                width: 55px;
+                height: 70px;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+            .cake-base {
+                width: 120px;
+                height: 50px;
+            }
+            .cake-middle {
+                width: 95px;
+                height: 40px;
+            }
+            .cake-top {
+                width: 75px;
+                height: 32px;
+            }
+            .candle {
+                height: 30px;
+                top: -85px;
+            }
+            .flame {
+                height: 18px;
+                width: 10px;
+                top: -17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="ribbon"></div>
+
+    <div class="balloons">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+    </div>
+
+    <div class="cake-section">
+        <div class="cake">
+            <div class="cake-base"></div>
+            <div class="cake-middle"></div>
+            <div class="cake-top"></div>
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="greeting">
+        <h1>🎉 С Днём рождения, Шеф! 🎉</h1>
+        <div class="chef-title">👔 Лучшему руководителю 👔</div>
+        <div class="message">
+            <p>✨ Желаем Вам мудрых решений и ярких побед! ✨</p>
+            <p>🥂 Пусть каждый день приносит уважение команды,<br>крепкое здоровье и неиссякаемую энергию. 🥂</p>
+            <p>🎁 Успехов во всех начинаниях, личного счастья<br>и только правильных курсов! 🎁</p>
+            <div class="signature">С уважением и теплом, ваша команда ❤️</div>
+        </div>
+        <div class="sparkles">🎈 🎂 🎁 🍾 🎈</div>
+    </div>
+
+    <div class="footer">
+        ⭐ С наилучшими пожеланиями! ⭐
+    </div>
+</div>
+
+<script>
+    // Живые конфетти (дополнительная магия)
+    (function() {
+        const colors = ['#FFD966', '#FFB347', '#6AAB9E', '#E2725B', '#B980EA', '#F4A261', '#88C9A6'];
+        function createConfetti() {
+            const conf = document.createElement('div');
+            conf.classList.add('confetti');
+            const size = Math.random() * 8 + 4;
+            conf.style.width = size + 'px';
+            conf.style.height = size * 0.8 + 'px';
+            conf.style.left = Math.random() * window.innerWidth + 'px';
+            conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+            conf.style.opacity = Math.random() * 0.7 + 0.4;
+            conf.style.animationDuration = Math.random() * 2 + 2.5 + 's';
+            conf.style.animationDelay = Math.random() * 0.5 + 's';
+            document.body.appendChild(conf);
+            setTimeout(() => { if(conf && conf.remove) conf.remove(); }, 4000);
+        }
+
+        let interval = setInterval(createConfetti, 300);
+        // Остановить конфетти через 10 секунд, чтобы не было бесконечно (но можно оставить празднично)
+        setTimeout(() => { clearInterval(interval); }, 12000);
+        // но добавим ещё по клику на открытку — пусть будет весело
+        const cardElem = document.querySelector('.card');
+        if(cardElem) {
+            cardElem.addEventListener('click', function(e) {
+                for(let i=0;i<18;i++) {
+                    setTimeout(() => createConfetti(), i*50);
+                }
+            });
+        }
+        // начальный всплеск
+        for(let i=0;i<35;i++) {
+            setTimeout(() => createConfetti(), i*40);
+        }
+    })();
+</script>
+</body>
+</html>
